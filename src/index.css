@@ -337,3 +337,59 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .engage, .roles, .secu, .cb-grid { grid-template-columns: 1fr; }
   .integ-row { grid-template-columns: 1fr; gap: 10px; }
 }
+
+/* Solutions catalog */
+.sols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.sol { display: flex; flex-direction: column; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; transition: transform .3s, border-color .3s; }
+.sol:hover { transform: translateY(-4px); border-color: var(--accent); }
+.sol-cat { align-self: flex-start; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--accent-deep); background: rgba(var(--accent-rgb), .08); padding: 5px 10px; border-radius: 999px; }
+.sol h3 { font-size: 19px; }
+.sol p { color: var(--muted); font-size: 14px; flex: 1; }
+.sol-cb { align-self: flex-start; background: none; border: 0; padding: 0; color: var(--accent-deep); font-weight: 600; font-size: 14px; }
+.sol-cb:hover { color: var(--accent); text-decoration: underline; }
+.sol-custom { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sol-custom p { color: var(--muted-d); }
+.sol-custom .sol-cat { color: var(--lavender); background: rgba(183,192,247,.1); }
+.sol-custom .sol-cb { color: var(--accent-hi); }
+
+/* Client types */
+.clients { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.client { display: flex; flex-direction: column; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 28px; }
+.client-tag { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--accent); }
+.client h3 { font-size: 23px; }
+.client ul { display: grid; gap: 8px; flex: 1; margin-bottom: 8px; }
+.client li { font-size: 14px; padding-left: 20px; position: relative; }
+.client li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.client .btn { justify-content: center; }
+
+/* Packages */
+.packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.pack { position: relative; display: flex; flex-direction: column; gap: 10px; background: var(--ink-2); border: 1px solid var(--line-d); border-radius: 24px; padding: 32px; }
+.pack.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 30px 60px -30px rgba(var(--accent-rgb), .6); }
+.pack-badge { position: absolute; top: -13px; left: 32px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+.pack h3 { font-size: 28px; }
+.pack-for { color: var(--muted-d); font-size: 14px; }
+.pack-price { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--lavender); margin: 6px 0 10px; }
+.pack ul { display: grid; gap: 10px; flex: 1; margin-bottom: 14px; padding-top: 18px; border-top: 1px solid var(--line-d); }
+.pack li { font-size: 15px; padding-left: 22px; position: relative; color: #e4e4e7; }
+.pack li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.pack .btn { justify-content: center; }
+
+/* Comparison table */
+.cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.cmp { width: 100%; border-collapse: collapse; min-width: 640px; }
+.cmp th, .cmp td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
+.cmp thead th { font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.cmp tbody th { font-weight: 600; }
+.cmp td { color: var(--muted); }
+.cmp .hl { background: rgba(var(--accent-rgb), .06); color: var(--text); font-weight: 600; }
+.cmp thead .hl { color: var(--accent-deep); }
+.cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 1000px) {
+  .sols { grid-template-columns: 1fr 1fr; }
+  .clients, .packs { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .sols, .clients, .packs { grid-template-columns: 1fr; }
+}

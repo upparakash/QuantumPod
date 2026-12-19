@@ -1,9 +1,9 @@
 export const NAV = [
   { label: 'Platform', href: '#platform' },
   { label: 'Services', href: '#capabilities' },
-  { label: 'Engagement', href: '#engagement' },
-  { label: 'Industries', href: '#industries' },
-  { label: 'Process', href: '#process' },
+  { label: 'Solutions', href: '#solutions' },
+  { label: 'Who we serve', href: '#clients' },
+  { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
 ]
 
@@ -106,5 +106,52 @@ export const FAQ = [
   { q: 'How do you control model costs?', a: 'Every model call is metered and traced. We set budgets per agent, cache repeated work, route simple tasks to smaller models, and alert on spend or latency spikes.' },
   { q: 'Do you offer a free consultation?', a: 'Yes. Request a callback and we will do a free 30-minute call to understand your workflow and tell you honestly whether an agent is worth building.' },
   { q: 'How long does it take to build an agent?', a: 'A focused agent or automation usually goes live in 3 to 6 weeks. Larger multi-agent systems are delivered in phases, with something working in the first sprint.' },
+  { q: 'How much does an AI agent cost?', a: 'It depends on scope. Starter agents are a fixed price, growth projects are priced per project or monthly, and enterprise work is quoted after a free assessment. Model running costs are estimated up front and capped with budgets.' },
+  { q: 'We are a small business. Is AI automation worth it for us?', a: 'Often yes. Small teams feel repetitive work the most. Ready-made agents for leads, bookings, support and invoices can be live in 1 to 2 weeks at a fixed price.' },
+  { q: 'Do you support the agent after launch?', a: 'Yes. Every project includes support, and our managed operations plan covers monitoring, fixes, model updates and monthly improvements.' },
+  { q: 'Can agencies resell your agents?', a: 'Yes. Our partner programme lets agencies and IT firms offer AI agents under their own brand, with partner pricing and our team building in the background.' },
+  { q: 'Do you work with international clients?', a: 'Yes. We work with clients worldwide, remotely, across time zones, and agents can speak and write in many languages.' },
   { q: 'Which models and tools do you work with?', a: 'We are model-agnostic. We pick the right model for each step and connect agents to your existing stack through APIs, webhooks and MCP servers.' },
 ]
+
+export const SOLUTIONS = [
+  { cat: 'Sales', title: 'Lead qualification agent', text: 'Replies to new leads in seconds, asks the right questions, scores them and books meetings in your calendar.' },
+  { cat: 'Support', title: 'AI customer support agent', text: 'Answers customers on web chat, WhatsApp and email 24/7 from your help docs, and hands hard cases to a person.' },
+  { cat: 'Operations', title: 'Appointment booking agent', text: 'Takes bookings, reschedules and sends reminders for clinics, salons, consultants and service teams.' },
+  { cat: 'Finance', title: 'Invoice & document processing', text: 'Reads invoices, receipts, POs and forms, checks them and posts them into your accounting or ERP.' },
+  { cat: 'HR', title: 'Recruiting & onboarding agent', text: 'Screens CVs, schedules interviews, answers candidate questions and runs onboarding checklists.' },
+  { cat: 'Marketing', title: 'Content & social media agent', text: 'Drafts posts, blogs, ad copy and newsletters in your brand voice, ready for your approval.' },
+  { cat: 'eCommerce', title: 'WhatsApp commerce bot', text: 'Shows products, answers questions, takes orders and shares order status inside WhatsApp.' },
+  { cat: 'Knowledge', title: 'Internal knowledge assistant', text: 'Lets your team ask questions across policies, SOPs, wikis and drives, with sources linked.' },
+  { cat: 'Reporting', title: 'Automated reports & insights', text: 'Pulls data from your tools every day or week and sends clear summaries and alerts to the right people.' },
+  { cat: 'Voice', title: 'AI phone receptionist', text: 'Answers calls, captures details, books callbacks and routes urgent calls, in multiple languages.' },
+  { cat: 'Data', title: 'Data entry & CRM updates', text: 'Moves data between emails, sheets, CRM and ERP so records stay clean without manual typing.' },
+  { cat: 'Custom', title: 'Something else?', text: 'If a task is repetitive and rule-based, an agent can probably do it. Tell us about it.' },
+]
+
+export const CLIENT_TYPES = [
+  { title: 'Startups', tag: 'Launch fast', text: 'Add AI features to your product or automate operations from day one, with a lean budget and an MVP in weeks.', points: ['MVP agent in 2–4 weeks', 'Investor-ready demo', 'Scales as you grow'] },
+  { title: 'Small & medium businesses', tag: 'Save time', text: 'Ready-made agents for leads, bookings, support and invoices that work with the tools you already use.', points: ['Ready-made templates', 'No tech team needed', 'Fixed, clear pricing'] },
+  { title: 'Enterprises', tag: 'Scale safely', text: 'Secure, governed agent platforms that integrate with ERP, CRM and data warehouses across departments.', points: ['Private cloud deployment', 'SSO, audit & governance', 'Dedicated team & SLAs'] },
+  { title: 'Agencies & IT partners', tag: 'White-label', text: 'Offer AI agents to your own clients under your brand. We build and run them in the background.', points: ['White-label delivery', 'Partner pricing', 'Co-selling support'] },
+  { title: 'Education, NGOs & public sector', tag: 'Do more with less', text: 'Student and citizen help desks, document processing and reporting, built to strict data rules.', points: ['Multilingual assistants', 'Data stays in region', 'Special pricing'] },
+  { title: 'Founders & professionals', tag: 'Personal AI', text: 'Doctors, lawyers, consultants and creators: an AI assistant for emails, scheduling, research and follow-ups.', points: ['Set up in days', 'Works on WhatsApp & email', 'Monthly plan'] },
+]
+
+export const PACKAGES = [
+  { name: 'Starter', for: 'Small businesses & solo professionals', price: 'Fixed price', points: ['1 ready-made agent, customised', 'Up to 2 integrations', 'WhatsApp, web or email channel', 'Setup in 1–2 weeks', '30 days of support'] },
+  { name: 'Growth', for: 'Growing teams & startups', price: 'Project or monthly', featured: true, points: ['Up to 3 custom agents or workflows', 'CRM, ERP & app integrations', 'Cost & performance dashboard', 'Evals and human approval steps', 'Monthly improvements & support'] },
+  { name: 'Enterprise', for: 'Large organisations & public sector', price: 'Custom quote', points: ['Multi-agent platform', 'Private cloud / on-premise', 'SSO, audit logs & governance', 'Dedicated team & SLAs', 'Training & change management'] },
+]
+
+export const COMPARE = {
+  cols: ['Manual work', 'Basic automation', 'QuantumPod AI agents'],
+  rows: [
+    ['Handles unstructured input (emails, PDFs, chats)', 'Yes, slowly', 'No', 'Yes'],
+    ['Works 24/7', 'No', 'Yes', 'Yes'],
+    ['Makes judgement calls & adapts', 'Yes', 'No', 'Yes, with guardrails'],
+    ['Cost grows with volume', 'Linearly', 'Low', 'Low, with budgets'],
+    ['Waits days for approvals', 'Yes', 'Rarely', 'Yes, durable state'],
+    ['Full audit trail', 'Rarely', 'Partly', 'Yes'],
+  ],
+}

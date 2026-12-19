@@ -5,7 +5,7 @@ import Footer from './components/Footer'
 import FloatingContact from './components/Contact'
 import CallbackProvider from './components/Callback'
 import { Platform, Capabilities, Why, Industries, Process, UseCases, Faq, Cta } from './components/Sections'
-import { Integrations, Engagement, Roles, Security, Assessment } from './components/MoreSections'
+import { Integrations, Engagement, Roles, Security, Assessment, Solutions, Clients, Packages, Compare } from './components/MoreSections'
 
 export default function App() {
   // Reveal-on-scroll for elements with .reveal
@@ -34,8 +34,12 @@ export default function App() {
         <Platform />
         <Integrations />
         <Capabilities />
+        <Solutions />
+        <Clients />
         <Engagement />
+        <Packages />
         <Why />
+        <Compare />
         <Roles />
         <Industries />
         <Process />

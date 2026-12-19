@@ -19,8 +19,11 @@ export default function Footer() {
             <h2>Company</h2>
             <ul>
               <li><a href="#platform">Platform</a></li>
+              <li><a href="#solutions">Ready-made agents</a></li>
+              <li><a href="#clients">Who we serve</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#clients">Partner programme</a></li>
               <li><a href="#process">Process</a></li>
-              <li><a href="#use-cases">Concepts</a></li>
               <li><a href="#faq">FAQ</a></li>
             </ul>
           </nav>

@@ -1,4 +1,4 @@
-import { ENGAGEMENT, INTEGRATIONS, ROLES, SECURITY } from '../data'
+import { ENGAGEMENT, INTEGRATIONS, ROLES, SECURITY, SOLUTIONS, CLIENT_TYPES, PACKAGES, COMPARE } from '../data'
 import { CallbackButton } from './Callback'
 
 function Head({ label, title, em, text }) {
@@ -103,6 +103,107 @@ export function Assessment() {
             <p className="muted">In one call we map a workflow, estimate the time saved and the monthly model cost, and tell you whether it is worth building. No obligation.</p>
           </div>
           <CallbackButton service="Free AI automation assessment" className="btn btn-accent">Book my free assessment</CallbackButton>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+
+export function Solutions() {
+  return (
+    <section id="solutions" className="section alt">
+      <div className="container">
+        <Head label="QP / Solutions" title="Ready-made agents," em="customised for you" text="Start from a proven agent and we tailor it to your business, tools and language. Live in as little as 1–2 weeks." />
+        <div className="sols">
+          {SOLUTIONS.map((s, i) => (
+            <article key={s.title} className={`sol reveal ${s.cat === 'Custom' ? 'sol-custom' : ''}`} style={{ '--d': `${(i % 4) * 50}ms` }}>
+              <span className="sol-cat">{s.cat}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+              <CallbackButton service={s.cat === 'Custom' ? 'Not sure yet' : s.title} className="sol-cb">
+                {s.cat === 'Custom' ? 'Tell us your idea →' : 'Request callback →'}
+              </CallbackButton>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Clients() {
+  return (
+    <section id="clients" className="section">
+      <div className="container">
+        <Head label="QP / Who we serve" title="AI agents for" em="every size of business" text="From a one-person practice to a global enterprise, we shape the scope, price and support around you." />
+        <div className="clients">
+          {CLIENT_TYPES.map((c, i) => (
+            <article key={c.title} className="client reveal" style={{ '--d': `${(i % 3) * 60}ms` }}>
+              <span className="client-tag">{c.tag}</span>
+              <h3>{c.title}</h3>
+              <p className="muted">{c.text}</p>
+              <ul>{c.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              <CallbackButton
+                service={c.title.startsWith('Agencies') ? 'Partner / white-label programme' : 'Not sure yet'}
+                className="btn btn-dark">
+                {c.title.startsWith('Agencies') ? 'Become a partner' : 'Talk to us'}
+              </CallbackButton>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Packages() {
+  return (
+    <section id="pricing" className="section dark">
+      <div className="container">
+        <div className="sec-head reveal">
+          <p className="eyebrow">QP / Pricing</p>
+          <h2 className="display-md">Simple packages, <em>clear pricing</em></h2>
+          <p className="lead">Every package starts with a free call and a written quote. No surprise bills: model costs are estimated up front and capped.</p>
+        </div>
+        <div className="packs">
+          {PACKAGES.map((p) => (
+            <article key={p.name} className={`pack reveal ${p.featured ? 'featured' : ''}`}>
+              {p.featured && <span className="pack-badge">Most popular</span>}
+              <h3>{p.name}</h3>
+              <p className="pack-for">{p.for}</p>
+              <p className="pack-price">{p.price}</p>
+              <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+              <CallbackButton service={`${p.name} package`} className={p.featured ? 'btn btn-accent' : 'btn btn-ghost'}>
+                Get a quote
+              </CallbackButton>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Compare() {
+  return (
+    <section className="section">
+      <div className="container">
+        <Head label="QP / Compare" title="Why AI agents, not" em="just more tools?" />
+        <div className="cmp-wrap reveal">
+          <table className="cmp">
+            <thead>
+              <tr><th scope="col"><span className="sr-only">Capability</span></th>{COMPARE.cols.map((c, i) => <th key={c} scope="col" className={i === 2 ? 'hl' : ''}>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {COMPARE.rows.map(([label, ...vals]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  {vals.map((v, i) => <td key={i} className={i === 2 ? 'hl' : ''}>{v}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </section>

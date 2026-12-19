@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { CAPABILITIES, ENGAGEMENT } from '../data'
+import { CAPABILITIES, ENGAGEMENT, SOLUTIONS, PACKAGES, CLIENT_TYPES } from '../data'
 import { PHONE, WEB3FORMS_KEY } from '../config'
 
 const Ctx = createContext(() => {})
@@ -8,6 +8,9 @@ export const useCallbackRequest = () => useContext(Ctx)
 export const SERVICE_OPTIONS = [
   ...CAPABILITIES.map((c) => c.title),
   ...ENGAGEMENT.map((e) => e.title),
+  ...SOLUTIONS.filter((s) => s.cat !== 'Custom').map((s) => s.title),
+  ...PACKAGES.map((p) => `${p.name} package`),
+  ...CLIENT_TYPES.filter((c) => c.title.startsWith('Agencies')).map(() => 'Partner / white-label programme'),
   'Free AI automation assessment',
   'Not sure yet',
 ]
