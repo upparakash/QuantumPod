@@ -3,7 +3,9 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
 import FloatingContact from './components/Contact'
+import CallbackProvider from './components/Callback'
 import { Platform, Capabilities, Why, Industries, Process, UseCases, Faq, Cta } from './components/Sections'
+import { Integrations, Engagement, Roles, Security, Assessment } from './components/MoreSections'
 
 export default function App() {
   // Reveal-on-scroll for elements with .reveal
@@ -24,22 +26,27 @@ export default function App() {
   }, [])
 
   return (
-    <>
+    <CallbackProvider>
       <a href="#main" className="skip">Skip to content</a>
       <Header />
       <main id="main">
         <Hero />
         <Platform />
+        <Integrations />
         <Capabilities />
+        <Engagement />
         <Why />
+        <Roles />
         <Industries />
         <Process />
+        <Security />
         <UseCases />
+        <Assessment />
         <Faq />
         <Cta />
       </main>
       <Footer />
       <FloatingContact />
-    </>
+    </CallbackProvider>
   )
 }

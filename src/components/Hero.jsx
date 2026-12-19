@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SLIDES } from '../data'
 import { Arrow, HeroArt } from './Art'
+import { CallbackButton } from './Callback'
 
 export default function Hero() {
   const [i, setI] = useState(0)
@@ -28,7 +29,7 @@ export default function Hero() {
           </div>
           <div className="hero-actions">
             <a href="#contact" className="btn btn-accent">Build your agent <Arrow /></a>
-            <a href="#platform" className="btn btn-ghost">How it works</a>
+            <CallbackButton className="btn btn-ghost" />
           </div>
           <div className="slider-ctrl">
             <button onClick={() => go(-1)} aria-label="Previous slide">←</button>

@@ -1,10 +1,42 @@
 export const NAV = [
   { label: 'Platform', href: '#platform' },
-  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'Services', href: '#capabilities' },
+  { label: 'Engagement', href: '#engagement' },
   { label: 'Industries', href: '#industries' },
   { label: 'Process', href: '#process' },
-  { label: 'Use cases', href: '#use-cases' },
   { label: 'FAQ', href: '#faq' },
+]
+
+export const ENGAGEMENT = [
+  { n: 'A', title: 'AI build project', best: 'A defined agent or automation', text: 'Fixed scope, fixed timeline. We design, build, test and launch one agent or workflow, then hand it over with docs and training.', points: ['Discovery & solution design', 'Build, evals & launch', 'Handover & training'] },
+  { n: 'B', title: 'Managed AI operations', best: 'Agents already in production', text: 'We run your agents for you: monitoring, prompt and model tuning, cost control and monthly improvement reports.', points: ['24/7 monitoring & alerts', 'Monthly cost & quality report', 'Ongoing improvements'] },
+  { n: 'C', title: 'Dedicated AI team', best: 'A roadmap of AI work', text: 'AI engineers, automation specialists and an architect embedded in your team, full-time or fractional.', points: ['Embedded or fractional', 'Scale up or down monthly', 'Your tools, your rituals'] },
+  { n: 'D', title: 'AI strategy & audit', best: 'Knowing where to start', text: 'A short engagement that maps your workflows, finds the highest-ROI automations and estimates cost, effort and payback.', points: ['Workflow & data audit', 'ROI-ranked roadmap', 'Model cost estimate'] },
+]
+
+export const INTEGRATIONS = [
+  { group: 'Models', items: ['OpenAI GPT', 'Anthropic Claude', 'Google Gemini', 'Meta Llama', 'Mistral', 'Open-source models'] },
+  { group: 'Cloud AI', items: ['AWS Bedrock', 'Azure AI Foundry', 'Google Vertex AI', 'Your own servers'] },
+  { group: 'Business apps', items: ['Salesforce', 'HubSpot', 'Zoho', 'SAP', 'Shopify', 'Notion', 'Google Workspace', 'Microsoft 365'] },
+  { group: 'Channels', items: ['WhatsApp', 'Slack', 'Microsoft Teams', 'Email', 'Web chat', 'Phone & voice'] },
+]
+
+export const ROLES = [
+  { role: 'Founders & CEOs', text: 'Grow output without growing headcount at the same rate.' },
+  { role: 'Operations', text: 'Remove copy-paste work and hand-offs between tools and teams.' },
+  { role: 'Finance & CFOs', text: 'Clear cost per task, budgets per agent and a payback you can check.' },
+  { role: 'CTOs & engineering', text: 'Clean architecture, observability and no lock-in to one model.' },
+  { role: 'Customer support', text: 'Faster answers around the clock, with people for the hard cases.' },
+  { role: 'Sales & marketing', text: 'Research, follow-ups and CRM updates done before you ask.' },
+]
+
+export const SECURITY = [
+  { title: 'Your data stays yours', text: 'Deploy in your cloud or region. Data is never used to train public models.' },
+  { title: 'Least-privilege tools', text: 'Agents only get the permissions each task needs, nothing more.' },
+  { title: 'Human approval', text: 'Payments, emails to customers and other risky actions wait for a person.' },
+  { title: 'Full audit trail', text: 'Every prompt, tool call and decision is logged and searchable.' },
+  { title: 'PII redaction', text: 'Personal data is masked before it reaches a model when it is not needed.' },
+  { title: 'Compliance-ready', text: 'Built to support your GDPR, HIPAA and SOC 2 programmes.' },
 ]
 
 export const SLIDES = [
@@ -51,7 +83,7 @@ export const WHY = [
   { n: '04', title: 'Secure by default', text: 'Least-privilege tools, audit logs, PII redaction and data that stays in your region.' },
 ]
 
-export const INDUSTRIES = ['FinTech', 'Healthcare', 'Education', 'Retail & eCommerce', 'Logistics', 'Manufacturing', 'Real Estate', 'SaaS', 'Legal', 'Customer Support']
+export const INDUSTRIES = ['FinTech', 'Banking & Insurance', 'Healthcare', 'Education', 'Retail & eCommerce', 'Logistics', 'Manufacturing', 'Real Estate', 'SaaS', 'Legal', 'Hospitality', 'Public Sector', 'Customer Support']
 
 export const PROCESS = [
   { n: '01', title: 'Discover', text: 'Map the workflow, the data and where an agent saves the most time.' },
@@ -63,14 +95,16 @@ export const PROCESS = [
 ]
 
 export const USE_CASES = [
-  { label: 'Original concept', cat: 'Support automation', title: 'A support agent that resolves tickets end to end', stat: '68%', statLabel: 'tickets resolved without a person' },
-  { label: 'Original concept', cat: 'Finance operations', title: 'Invoice agent that reads, matches and books for days', stat: '4 days', statLabel: 'longest workflow kept in durable state' },
-  { label: 'Original concept', cat: 'Sales & research', title: 'A research swarm that writes account briefs overnight', stat: '−42%', statLabel: 'model spend after smart routing' },
+  { label: 'Original concept', service: 'Voice & chat agents', cat: 'Support automation', title: 'A support agent that resolves tickets end to end', stat: '68%', statLabel: 'tickets resolved without a person' },
+  { label: 'Original concept', service: 'Workflow automation', cat: 'Finance operations', title: 'Invoice agent that reads, matches and books for days', stat: '4 days', statLabel: 'longest workflow kept in durable state' },
+  { label: 'Original concept', service: 'Multi-agent orchestration', cat: 'Sales & research', title: 'A research swarm that writes account briefs overnight', stat: '−42%', statLabel: 'model spend after smart routing' },
 ]
 
 export const FAQ = [
   { q: 'What is an AI agent?', a: 'An AI agent is software that uses a language model to plan, call tools and APIs, and complete multi-step tasks on its own, with guardrails and human approval where needed.' },
   { q: 'How long can an agent keep its state?', a: 'Our agents persist state durably, so a workflow can pause and resume over hours or days, survive restarts, and wait for human input.' },
   { q: 'How do you control model costs?', a: 'Every model call is metered and traced. We set budgets per agent, cache repeated work, route simple tasks to smaller models, and alert on spend or latency spikes.' },
+  { q: 'Do you offer a free consultation?', a: 'Yes. Request a callback and we will do a free 30-minute call to understand your workflow and tell you honestly whether an agent is worth building.' },
+  { q: 'How long does it take to build an agent?', a: 'A focused agent or automation usually goes live in 3 to 6 weeks. Larger multi-agent systems are delivered in phases, with something working in the first sprint.' },
   { q: 'Which models and tools do you work with?', a: 'We are model-agnostic. We pick the right model for each step and connect agents to your existing stack through APIs, webhooks and MCP servers.' },
 ]

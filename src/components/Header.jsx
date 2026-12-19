@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { NAV } from '../data'
 import { Arrow } from './Art'
 import Logo from './Logo'
+import { CallbackButton } from './Callback'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -24,7 +25,9 @@ export default function Header() {
               <li key={l.href}><a href={l.href} onClick={() => setOpen(false)}>{l.label}</a></li>
             ))}
           </ul>
-          <a href="#contact" className="btn btn-accent nav-cta" onClick={() => setOpen(false)}>Start a project <Arrow /></a>
+          <span onClick={() => setOpen(false)}>
+            <CallbackButton className="btn btn-accent nav-cta">Request a callback <Arrow /></CallbackButton>
+          </span>
         </nav>
         <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           <span /><span />

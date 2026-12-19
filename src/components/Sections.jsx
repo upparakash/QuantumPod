@@ -3,6 +3,7 @@ import { CAPABILITIES, WHY, INDUSTRIES, PROCESS, USE_CASES, FAQ } from '../data'
 import { Arrow, Icon } from './Art'
 import { CONTACT_EMAIL } from '../config'
 import { ContactButtons } from './Contact'
+import { CallbackButton } from './Callback'
 
 function Head({ label, title, em, text, dark }) {
   return (
@@ -70,7 +71,7 @@ export function Capabilities() {
               <span className="cap-ico"><Icon name={c.icon} /></span>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
-              <span className="cap-arrow"><Arrow /></span>
+              <CallbackButton service={c.title} className="cap-cb">Request callback <Arrow /></CallbackButton>
             </li>
           ))}
         </ul>
@@ -142,7 +143,7 @@ export function UseCases() {
               <div className="case-body">
                 <p className="case-cat">{u.cat}</p>
                 <h3>{u.title}</h3>
-                <span className="cap-arrow"><Arrow /></span>
+                <CallbackButton service={u.service} className="cap-arrow" aria-label={`Request a callback about ${u.cat}`}><Arrow /></CallbackButton>
               </div>
             </article>
           ))}
@@ -185,6 +186,7 @@ export function Cta() {
         <p className="lead">Tell us about one workflow that eats your team's week. We will come back with an agent plan, a cost estimate and a timeline.</p>
         <div className="hero-actions">
           <a className="btn btn-accent" href={`mailto:${CONTACT_EMAIL}?subject=AI%20agent%20project`}>Get a quote <Arrow /></a>
+          <CallbackButton className="btn btn-ghost" />
           <ContactButtons />
         </div>
       </div>
