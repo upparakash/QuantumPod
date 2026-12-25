@@ -1,5 +1,5 @@
 // Replace these with your real details before going live.
-export const CONTACT_EMAIL = 'quantumpodtech@gmail.com'
+export const CONTACT_EMAIL = 'hr@qpodtech.in'
 
 // Phone in international format, digits only, with country code (no +, spaces or dashes).
 // Example for India: '919876543210'

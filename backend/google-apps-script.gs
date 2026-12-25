@@ -15,7 +15,7 @@
  */
 
 // ====== SETTINGS ======
-const NOTIFY_EMAIL = 'quantumpodtech@gmail.com'          // where new leads are sent (comma-separate several)
+const NOTIFY_EMAIL = 'hr@qpodtech.in'          // where new leads are sent (comma-separate several)
 const COMPANY_NAME = 'QPod Technologies'
 const DRIVE_FOLDER_NAME = 'QPod Website Uploads'
 const SEND_ACKNOWLEDGEMENT = true
