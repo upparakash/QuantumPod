@@ -1,13 +1,20 @@
 import { useEffect } from 'react'
 import Header from './components/Header'
-import Hero from './components/Hero'
 import Footer from './components/Footer'
 import FloatingContact from './components/Contact'
-import CallbackProvider from './components/Callback'
-import { Platform, Capabilities, Why, Industries, Process, UseCases, Faq, Cta } from './components/Sections'
-import { Integrations, Engagement, Roles, Security, Assessment, Solutions, Clients, Packages, Compare } from './components/MoreSections'
+import FormProvider from './components/Forms'
+import Home from './pages/Home'
+import Software from './pages/Software'
+import Products from './pages/Products'
+import Staffing from './pages/Staffing'
+import Marketing from './pages/Marketing'
+import { About, Clients, Partner, Contact, Careers, Privacy } from './pages/Other'
 
-export default function App() {
+const PAGE_COMPONENTS = { home: Home, about: About, software: Software, products: Products, staffing: Staffing, marketing: Marketing, clients: Clients, partner: Partner, contact: Contact, careers: Careers, privacy: Privacy }
+
+export default function App({ page }) {
+  const Page = PAGE_COMPONENTS[page] || Home
+
   // Reveal-on-scroll for elements with .reveal
   useEffect(() => {
     const els = document.querySelectorAll('.reveal')
@@ -19,38 +26,21 @@ export default function App() {
       (entries) => entries.forEach((e) => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
       }),
-      { threshold: 0.12 },
+      { threshold: 0.1 },
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [page])
 
   return (
-    <CallbackProvider>
+    <FormProvider>
       <a href="#main" className="skip">Skip to content</a>
-      <Header />
+      <Header page={page} />
       <main id="main">
-        <Hero />
-        <Platform />
-        <Integrations />
-        <Capabilities />
-        <Solutions />
-        <Clients />
-        <Engagement />
-        <Packages />
-        <Why />
-        <Compare />
-        <Roles />
-        <Industries />
-        <Process />
-        <Security />
-        <UseCases />
-        <Assessment />
-        <Faq />
-        <Cta />
+        <Page />
       </main>
       <Footer />
       <FloatingContact />
-    </CallbackProvider>
+    </FormProvider>
   )
 }

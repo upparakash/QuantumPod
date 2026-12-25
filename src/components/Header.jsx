@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { NAV } from '../data'
-import { Arrow } from './Art'
+import { PAGES } from '../site'
+import { pageHref } from '../lib'
 import Logo from './Logo'
-import { CallbackButton } from './Callback'
+import { FormButton } from './Forms'
 
-export default function Header() {
+export default function Header({ page }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -21,12 +21,14 @@ export default function Header() {
         <Logo />
         <nav aria-label="Main" className={`nav ${open ? 'is-open' : ''}`}>
           <ul>
-            {NAV.map((l) => (
-              <li key={l.href}><a href={l.href} onClick={() => setOpen(false)}>{l.label}</a></li>
+            {PAGES.filter((p) => p.nav).map((p) => (
+              <li key={p.id}>
+                <a href={pageHref(p.id)} aria-current={page === p.id ? 'page' : undefined}>{p.nav}</a>
+              </li>
             ))}
           </ul>
           <span onClick={() => setOpen(false)}>
-            <CallbackButton className="btn btn-accent nav-cta">Request a callback <Arrow /></CallbackButton>
+            <FormButton form="consultation" className="btn btn-accent nav-cta">Book a Consultation</FormButton>
           </span>
         </nav>
         <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>

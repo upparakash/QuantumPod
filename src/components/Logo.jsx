@@ -1,3 +1,5 @@
+import { pageHref } from '../lib'
+
 export function LogoMark({ size = 40 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
@@ -15,7 +17,7 @@ export function LogoMark({ size = 40 }) {
 
 export default function Logo() {
   return (
-    <a href="#top" className="logo" aria-label="QuantumPod Technologies home">
+    <a href={pageHref("home")} className="logo" aria-label="QuantumPod Technologies home">
       <LogoMark />
       <span>
         <span>Quantum<b>Pod</b></span>

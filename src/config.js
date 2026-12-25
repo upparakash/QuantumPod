@@ -5,12 +5,18 @@ export const CONTACT_EMAIL = 'hello@example.com'
 // Example for India: '919876543210'
 export const PHONE = '910000000000'
 export const PHONE_DISPLAY = '+91 00000 00000'
+export const OFFICE_HOURS = 'Mon – Sat, 9:30 am – 6:30 pm IST'
 
-export const WHATSAPP_MESSAGE = "Hi QuantumPod, I'd like to talk about building an AI agent / automation."
+export const WHATSAPP_MESSAGE = "Hi QPod Technologies, I'd like to know more about your services."
 
-// Optional: free access key from https://web3forms.com to receive callback requests by email.
-// Leave empty and callback requests are sent through WhatsApp instead.
-export const WEB3FORMS_KEY = ''
+// Lead backend: the Web App URL of the Google Apps Script in backend/google-apps-script.gs.
+// It emails each lead to you, stores it in a Google Sheet (one tab per category),
+// and sends the visitor an acknowledgement email. See backend/README.md.
+// While this is empty, forms fall back to sending the details through WhatsApp.
+export const LEADS_ENDPOINT = ''
+
+// Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'. Leave empty to disable.
+export const GA_ID = ''
 
 export const telLink = `tel:+${PHONE}`
 export const whatsappLink = `https://wa.me/${PHONE}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
