@@ -1,10 +1,10 @@
 // Replace these with your real details before going live.
-export const CONTACT_EMAIL = 'hello@example.com'
+export const CONTACT_EMAIL = 'quantumpodtech@gmail.com'
 
 // Phone in international format, digits only, with country code (no +, spaces or dashes).
 // Example for India: '919876543210'
-export const PHONE = '910000000000'
-export const PHONE_DISPLAY = '+91 00000 00000'
+export const PHONE = '919492606262'
+export const PHONE_DISPLAY = '+91 94926 06262'
 export const OFFICE_HOURS = 'Mon – Sat, 9:30 am – 6:30 pm IST'
 
 export const WHATSAPP_MESSAGE = "Hi QPod Technologies, I'd like to know more about your services."
